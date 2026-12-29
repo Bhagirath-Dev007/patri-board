@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/funnel-display';
+@import '@fontsource-variable/funnel-sans';
+
+/* The whole theme lives here: white page, ink type, and one flat colour per column. */
+@theme {
+  --color-ink: #101820;
+  --color-dim: #55616d;
+  --color-mist: #eef1f4;
+  --color-sky: #8fd0ff;
+  --color-tang: #ffb070;
+  --color-pink: #ffa9d8;
+  --color-lime: #cdf25c;
+  --color-lilac: #cbbfff;
+  --color-aqua: #8ce5d6;
+  --color-butter: #ffe06b;
+  --color-stone: #d5dce3;
+  --color-stop: #b8201f;
+  --color-caution: #8a4b00;
+  --color-go: #17713f;
+  --font-body: 'Funnel Sans Variable', system-ui, sans-serif;
+  --font-display: 'Funnel Display Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-white font-body text-base text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  button, select { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-40; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-ink; }
+  ::selection { @apply bg-ink text-white; }
+}
+
+@layer components {
+  .field { @apply h-11 min-w-0 rounded-full border border-transparent bg-mist px-4 text-ink placeholder:text-dim hover:border-ink/30; }
+  .field-box { @apply h-12 min-w-0 rounded-xl border border-transparent bg-mist px-4 text-ink placeholder:text-dim hover:border-ink/30; }
+  .btn { @apply inline-flex h-11 items-center justify-center rounded-full bg-mist px-5 font-medium transition-transform hover:bg-ink hover:text-white active:scale-95 disabled:hover:bg-mist disabled:hover:text-ink; }
+  .btn-main { @apply inline-flex h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-white transition-transform hover:scale-[1.04] active:scale-95; }
+  .card { @apply relative w-full cursor-grab touch-manipulation select-none rounded-2xl bg-white p-4 text-left; -webkit-touch-callout: none; }
+}
+
+/* Room for descenders inside the masks that SplitText puts around each word. */
+[data-headline] > [class*="mask"], [data-headline] > [style*="clip"] { padding-bottom: 0.25em; margin-bottom: -0.25em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; }
+}
