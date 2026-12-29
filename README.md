@@ -2,6 +2,8 @@
 
 A shared Kanban board that keeps up with you. Drag a card, send the link, and work on the same board at the same time.
 
+**Live demo: https://patri-board.netlify.app**
+
 ## Features
 
 - A guided tour on the first visit, which can be skipped and replayed
