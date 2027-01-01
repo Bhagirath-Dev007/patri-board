@@ -28,7 +28,8 @@ export function Tour({ onClose }: { onClose: () => void }) {
   const step = STEPS[at]
   const last = at === STEPS.length - 1
 
-  useEffect(() => {
+  // Open before placing the card: a closed dialog has no size to measure.
+  useLayoutEffect(() => {
     const el = dialog.current!
     if (!el.open) el.showModal()
     return () => el.close()
